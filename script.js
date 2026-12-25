@@ -513,6 +513,40 @@ cardsProjetosComVideo.forEach((card) => {
   });
 });
 
+// Setas que trocam a página de "Mais projetos".
+const paginasExtras = document.querySelectorAll(".projetos-extras-grid");
+const setaAnterior = document.querySelector(".projetos-seta--anterior");
+const setaProxima = document.querySelector(".projetos-seta--proxima");
+let paginaAtual = 0;
+
+function mostrarPaginaExtras(indice) {
+  if (!setaAnterior || !setaProxima) return;
+
+  paginaAtual = Math.max(0, Math.min(indice, paginasExtras.length - 1));
+  pararTodosOsVideosDosCards();
+
+  paginasExtras.forEach((pagina, posicao) => {
+    pagina.classList.toggle(
+      "projetos-extras-grid--ativa",
+      posicao === paginaAtual,
+    );
+  });
+
+  setaAnterior.hidden = paginaAtual === 0;
+  setaProxima.hidden = paginaAtual === paginasExtras.length - 1;
+}
+
+// Se a seta usada sumir, o foco passa para a outra.
+setaProxima?.addEventListener("click", () => {
+  mostrarPaginaExtras(paginaAtual + 1);
+  if (setaProxima.hidden) setaAnterior.focus();
+});
+
+setaAnterior?.addEventListener("click", () => {
+  mostrarPaginaExtras(paginaAtual - 1);
+  if (setaAnterior.hidden) setaProxima.focus();
+});
+
 function alternarPainelProjetos(mostrarExtras) {
   if (
     transicaoProjetosAtiva ||
@@ -527,6 +561,9 @@ function alternarPainelProjetos(mostrarExtras) {
 
   transicaoProjetosAtiva = true;
   botaoMaisProjetos.setAttribute("aria-expanded", mostrarExtras);
+
+  // Ao abrir, começa sempre pela primeira página.
+  if (mostrarExtras) mostrarPaginaExtras(0);
 
   // Mantém a troca funcional mesmo sem GSAP ou com movimento reduzido.
   if (typeof gsap === "undefined" || movimentoReduzido.matches) {

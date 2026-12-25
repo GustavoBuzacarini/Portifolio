@@ -915,10 +915,78 @@ img {
       }
     }
 
+    .projetos-extras-paginas {
+      position: relative;
+      display: grid;
+    }
+
+    /* As páginas ocupam a mesma célula, então a altura não muda ao trocar. */
     .projetos-extras-grid {
+      grid-area: 1 / 1;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
+      align-content: start;
       gap: 1rem;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateX(2rem);
+      transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        visibility 0.35s;
+
+      &.projetos-extras-grid--ativa {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .projetos-seta {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--blue);
+      border-radius: 50%;
+      color: #ffffff;
+      background: var(--blue-ink);
+      transform: translateY(-50%);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &[hidden] {
+        display: none;
+      }
+
+      &:hover {
+        background: var(--blue-deep);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 4px;
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+      }
+    }
+
+    .projetos-seta--anterior {
+      left: calc(-2vw - 22px);
+    }
+
+    .projetos-seta--proxima {
+      right: calc(-2vw - 22px);
     }
 
     .projeto-card {
@@ -1031,6 +1099,13 @@ img {
           letter-spacing: 0.07em;
           text-transform: uppercase;
         }
+      }
+
+      .projeto-card-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        margin-top: auto;
       }
 
       a {
@@ -2161,6 +2236,19 @@ img {
         gap: 0.55rem;
       }
 
+      .projetos-seta {
+        width: 34px;
+        height: 34px;
+      }
+
+      .projetos-seta--anterior {
+        left: calc(-4vw + 2px);
+      }
+
+      .projetos-seta--proxima {
+        right: calc(-4vw + 2px);
+      }
+
       .projeto-card {
         display: flex;
         flex-direction: column;
@@ -2250,7 +2338,8 @@ img {
 
     .hero-content {
       h1 {
-        font-size: 24vw;
+        /* "Buzacarini." mede 4,8 vezes a fonte: 18.5vw cabe em qualquer celular. */
+        font-size: min(18.5vw, 7rem);
       }
 
       .hero-copy {
@@ -2541,16 +2630,6 @@ img {
       .preloader-status {
         width: 90%;
         min-width: 0;
-      }
-    }
-  }
-}
-
-@media (min-width: 470px) and (max-width: 700px) {
-  .hero {
-    .hero-content {
-      h1 {
-        font-size: 7rem;
       }
     }
   }
